@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acassuso 6205 | Florencio González Inmuebles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { charcoal: '#141518', brand: '#E28527', offwhite: '#F7F7F5', warmgray: '#9ca3af' },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Playfair Display', 'serif'] },
+                    transitionTimingFunction: { 'apple': 'cubic-bezier(0.25, 1, 0.5, 1)' }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #fff; color: #323232; overscroll-behavior: none; -webkit-font-smoothing: antialiased; }
+        #menu-overlay { clip-path: circle(0% at 95% 5%); transition: clip-path 0.8s cubic-bezier(0.7, 0, 0.2, 1); }
+        #menu-overlay.open { clip-path: circle(150% at 95% 5%); }
+        .menu-link { position: relative; display: inline-block; }
+        .menu-link::after { content: ''; position: absolute; width: 0; height: 1px; bottom: 10px; left: 0; background-color: #E28527; transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1); }
+        .menu-link:hover::after { width: 100%; }
+        .tab-btn { transition: all 0.3s ease; }
+        .tab-btn.active { color: #E28527; border-color: #E28527; }
+        .progress-bar-fill { transition: width 1.2s cubic-bezier(0.25, 1, 0.5, 1); }
+    </style>
+</head>
+<body class="text-gray-800 antialiased relative">
+
+    <!-- FULLSCREEN MENU OVERLAY -->
+    <div id="menu-overlay" class="fixed inset-0 z-[100] bg-charcoal/90 backdrop-blur-3xl flex flex-col justify-center px-12 md:px-24">
+        <button id="close-menu" class="absolute top-8 right-8 text-offwhite hover:text-brand transition-colors apple duration-300">
+            <i class="fa-solid fa-xmark text-3xl"></i>
+        </button>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 w-full max-w-7xl mx-auto h-full items-center">
+            <nav class="flex flex-col space-y-6">
+                <a href="search-results.html" class="menu-link font-serif text-5xl md:text-7xl text-offwhite font-light tracking-wide w-max">Comprar</a>
+                <a href="search-results.html" class="menu-link font-serif text-5xl md:text-7xl text-offwhite font-light tracking-wide w-max">Alquilar</a>
+                <a href="development-detail.html" class="menu-link font-serif text-5xl md:text-7xl text-offwhite font-light tracking-wide w-max">Emprendimientos</a>
+                <a href="about-us.html" class="menu-link font-serif text-5xl md:text-7xl text-offwhite font-light tracking-wide w-max">Nosotros</a>
+                <a href="#" class="menu-link font-serif text-5xl md:text-7xl text-brand font-light tracking-wide w-max mt-8">Contacto</a>
+            </nav>
+            <div class="hidden md:block h-[60vh] rounded-2xl overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" class="w-full h-full object-cover opacity-80" alt="Menu Architecture">
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER ESTÁTICO -->
+    <header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+            <a href="index.html" class="block w-40 h-11 bg-charcoal"
+               style="-webkit-mask: url('logo-dark.png') no-repeat left center; mask: url('logo-dark.png') no-repeat left center; -webkit-mask-size: contain; mask-size: contain;"
+               aria-label="Florencio González Inmuebles"></a>
+            <nav class="hidden md:flex items-center space-x-10 text-[11px] uppercase tracking-[0.2em] font-medium text-gray-700">
+                <a href="search-results.html" class="hover:text-brand transition-colors">Comprar</a>
+                <a href="search-results.html" class="hover:text-brand transition-colors">Alquilar</a>
+                <a href="development-detail.html" class="hover:text-brand transition-colors">Emprendimientos</a>
+                <a href="about-us.html" class="hover:text-brand transition-colors">Nosotros</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <a href="#" class="hidden md:inline-block bg-brand hover:bg-[#c97422] text-white px-5 py-2.5 rounded text-[12px] font-medium transition">Tasá tu propiedad</a>
+                <button id="open-menu" class="w-11 h-11 rounded-full border border-gray-200 flex items-center justify-center hover:border-brand hover:text-brand transition">
+                    <i class="fa-solid fa-bars text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO DEL DESARROLLO -->
+    <section class="relative h-[55vh] min-h-[420px] w-full overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=2000&q=80" alt="Acassuso 6205" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/30 to-charcoal/10"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 h-full flex flex-col justify-end pb-10">
+            <span class="bg-brand text-white text-[10px] font-bold px-3 py-1 uppercase tracking-wider rounded-sm w-max mb-4">En pozo · Entrega 2026</span>
+            <h1 class="text-4xl md:text-6xl font-serif font-light text-white mb-2">Acassuso 6205</h1>
+            <p class="text-gray-200 text-[13px] font-light flex items-center gap-1.5"><i class="fa-solid fa-location-dot text-brand"></i> Av. Acassuso 6205, San Isidro, Buenos Aires</p>
+        </div>
+    </section>
+
+    <!-- BARRA DE PRECIO Y CTA -->
+    <section class="border-b border-gray-100 sticky top-20 z-40 bg-white">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-8">
+                <div>
+                    <p class="text-[10px] uppercase tracking-wider text-gray-400">Desde</p>
+                    <p class="text-xl font-serif font-semibold text-brand">USD 126.000</p>
+                </div>
+                <div class="hidden sm:block">
+                    <p class="text-[10px] uppercase tracking-wider text-gray-400">Tipologías</p>
+                    <p class="text-sm font-medium text-gray-800">1, 2 y 3 ambientes</p>
+                </div>
+            </div>
+            <div class="flex gap-3 w-full md:w-auto">
+                <a href="#" class="flex-1 md:flex-none text-center bg-[#25D366] hover:opacity-90 text-white px-5 py-3 rounded text-[13px] font-medium transition flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp"></i> Consultar
+                </a>
+                <a href="#reserva" class="flex-1 md:flex-none text-center bg-brand hover:bg-[#c97422] text-white px-5 py-3 rounded text-[13px] font-medium transition">Reservar unidad</a>
+            </div>
+        </div>
+        <!-- Tabs de navegación interna -->
+        <div class="max-w-7xl mx-auto px-4 flex gap-8 overflow-x-auto text-[12px] font-medium uppercase tracking-wider text-gray-400 border-t border-gray-100">
+            <a href="#overview" class="tab-btn active py-3 border-b-2 border-transparent whitespace-nowrap">Overview</a>
+            <a href="#unidades" class="tab-btn py-3 border-b-2 border-transparent whitespace-nowrap hover:text-gray-700">Unidades</a>
+            <a href="#amenities" class="tab-btn py-3 border-b-2 border-transparent whitespace-nowrap hover:text-gray-700">Amenities</a>
+            <a href="#avance" class="tab-btn py-3 border-b-2 border-transparent whitespace-nowrap hover:text-gray-700">Avance de obra</a>
+            <a href="#financiacion" class="tab-btn py-3 border-b-2 border-transparent whitespace-nowrap hover:text-gray-700">Financiación</a>
+            <a href="#ubicacion" class="tab-btn py-3 border-b-2 border-transparent whitespace-nowrap hover:text-gray-700">Ubicación</a>
+        </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section id="overview" class="max-w-7xl mx-auto px-4 py-14 grid grid-cols-1 lg:grid-cols-3 gap-12">
+        <div class="lg:col-span-2">
+            <span class="text-[10px] font-bold tracking-[0.2em] text-brand uppercase">El desarrollo</span>
+            <h2 class="text-2xl md:text-3xl font-serif mt-1 mb-4 text-gray-900 font-normal">Diseño contemporáneo frente al río</h2>
+            <p class="text-[14px] text-gray-500 font-light leading-relaxed mb-3">
+                Acassuso 6205 es un edificio boutique de 8 pisos pensado para quienes buscan calidad de vida sin resignar cercanía a la Capital. Sus unidades de 1, 2 y 3 ambientes cuentan con amplios balcones, pisos de porcelanato símil madera y carpintería de aluminio con DVH.
+            </p>
+            <p class="text-[14px] text-gray-500 font-light leading-relaxed">
+                El proyecto, a cargo del estudio Bosch & Asociados, integra espacios verdes, un rooftop con piscina y vistas al río, y una propuesta arquitectónica que combina líneas limpias con materiales nobles.
+            </p>
+        </div>
+        <div class="border border-gray-100 rounded-lg p-6 h-max">
+            <h3 class="text-[13px] font-bold uppercase tracking-wider text-gray-700 mb-4">Ficha técnica</h3>
+            <ul class="space-y-3 text-[13px] text-gray-600">
+                <li class="flex justify-between border-b border-gray-100 pb-2"><span class="text-gray-400">Superficie total</span><span class="font-medium">4.200 m²</span></li>
+                <li class="flex justify-between border-b border-gray-100 pb-2"><span class="text-gray-400">Unidades</span><span class="font-medium">48</span></li>
+                <li class="flex justify-between border-b border-gray-100 pb-2"><span class="text-gray-400">Pisos</span><span class="font-medium">8 + rooftop</span></li>
+                <li class="flex justify-between border-b border-gray-100 pb-2"><span class="text-gray-400">Estado de obra</span><span class="font-medium">En construcción</span></li>
+                <li class="flex justify-between border-b border-gray-100 pb-2"><span class="text-gray-400">Entrega estimada</span><span class="font-medium">Diciembre 2026</span></li>
+                <li class="flex justify-between"><span class="text-gray-400">Desarrollador</span><span class="font-medium">Grupo Larrea</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- UNIDADES DISPONIBLES -->
+    <section id="unidades" class="bg-gray-50/60 py-14 border-y border-gray-100">
+        <div class="max-w-7xl mx-auto px-4">
+            <span class="text-[10px] font-bold tracking-[0.2em] text-brand uppercase">Tipologías</span>
+            <h2 class="text-2xl md:text-3xl font-serif mt-1 mb-8 text-gray-900 font-normal">Unidades disponibles</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg border border-gray-100 overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.02)]">
+                    <div class="h-[160px] overflow-hidden"><img src="https://images.unsplash.com/photo-1560185127-6ed189bf02f4?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="Monoambiente"></div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-gray-900 text-sm mb-1">1 Ambiente</h3>
+                        <p class="text-[12px] text-gray-400 mb-3">40 a 45 m²</p>
+                        <div class="flex justify-between items-center border-t border-gray-100 pt-3">
+                            <span class="text-brand font-bold text-[15px]">Desde USD 126.000</span>
+                            <a href="#" class="text-[11px] text-gray-500 hover:text-brand transition">Ver planos <i class="fa-solid fa-arrow-right text-[9px] ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg border border-gray-100 overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.02)]">
+                    <div class="h-[160px] overflow-hidden"><img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="2 ambientes"></div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-gray-900 text-sm mb-1">2 Ambientes</h3>
+                        <p class="text-[12px] text-gray-400 mb-3">55 a 65 m²</p>
+                        <div class="flex justify-between items-center border-t border-gray-100 pt-3">
+                            <span class="text-brand font-bold text-[15px]">Desde USD 168.000</span>
+                            <a href="#" class="text-[11px] text-gray-500 hover:text-brand transition">Ver planos <i class="fa-solid fa-arrow-right text-[9px] ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg border border-gray-100 overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.02)]">
+                    <div class="h-[160px] overflow-hidden"><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="3 ambientes"></div>
+                    <div class="p-5">
+                        <h3 class="font-bold text-gray-900 text-sm mb-1">3 Ambientes</h3>
+                        <p class="text-[12px] text-gray-400 mb-3">85 a 95 m²</p>
+                        <div class="flex justify-between items-center border-t border-gray-100 pt-3">
+                            <span class="text-brand font-bold text-[15px]">Desde USD 235.000</span>
+                            <a href="#" class="text-[11px] text-gray-500 hover:text-brand transition">Ver planos <i class="fa-solid fa-arrow-right text-[9px] ml-1"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AMENITIES -->
+    <section id="amenities" class="max-w-7xl mx-auto px-4 py-14">
+        <span class="text-[10px] font-bold tracking-[0.2em] text-brand uppercase">Amenities</span>
+        <h2 class="text-2xl md:text-3xl font-serif mt-1 mb-8 text-gray-900 font-normal">Todo lo que necesitás, a metros de tu puerta</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div class="flex flex-col items-center p-3"><i class="fa-solid fa-person-swimming text-2xl text-brand mb-3"></i><p class="text-[13px] font-medium text-gray-800">Piscina rooftop</p></div>
+            <div class="flex flex-col items-center p-3"><i class="fa-solid fa-dumbbell text-2xl text-brand mb-3"></i><p class="text-[13px] font-medium text-gray-800">Gimnasio equipado</p></div>
+            <div class="flex flex-col items-center p-3"><i class="fa-solid fa-fire-burner text-2xl text-brand mb-3"></i><p class="text-[13px] font-medium text-gray-800">SUM con parrilla</p></div>
+            <div class="flex flex-col items-center p-3"><i class="fa-solid fa-laptop text-2xl text-brand mb-3"></i><p class="text-[13px] font-medium text-gray-800">Coworking</p></div>
+            <div class="flex flex-col items-center p-3"><i class="fa-solid fa-shield-halved text-2xl text-brand mb-3"></i><p class="text-[13px] font-medium text-gray-800">Seguridad 24hs</p></div>
+            <div class="flex flex-col items-center p-3"><i class="fa-solid fa-car text-2xl text-brand mb-3"></i><p class="text-[13px] font-medium text-gray-800">Cocheras cubiertas</p></div>
+            <div class="flex flex-col items-center p-3"><i class="fa-solid fa-paw text-2xl text-brand mb-3"></i><p class="text-[13px] font-medium text-gray-800">Pet friendly</p></div>
+            <div class="flex flex-col items-center p-3"><i class="fa-solid fa-leaf text-2xl text-brand mb-3"></i><p class="text-[13px] font-medium text-gray-800">Espacios verdes</p></div>
+        </div>
+    </section>
+
+    <!-- AVANCE DE OBRA -->
+    <section id="avance" class="bg-[#141518] py-14">
+        <div class="max-w-7xl mx-auto px-4">
+            <span class="text-[10px] font-bold tracking-[0.2em] text-brand uppercase">Avance de obra</span>
+            <h2 class="text-2xl md:text-3xl font-serif mt-1 mb-6 text-white font-normal">Seguimiento de la construcción</h2>
+
+            <div class="mb-8">
+                <div class="flex justify-between text-[12px] text-gray-400 mb-2">
+                    <span>Progreso general</span>
+                    <span class="text-brand font-semibold">62%</span>
+                </div>
+                <div class="w-full h-2 bg-gray-800 rounded-full overflow-hidden">
+                    <div class="progress-bar-fill h-full bg-brand rounded-full" style="width: 62%"></div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="relative h-[180px] rounded-lg overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1541976590-713941681591?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="Obra en fundaciones">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-4">
+                        <p class="text-white text-[12px] font-medium">Fundaciones y subsuelo</p>
+                        <p class="text-gray-400 text-[10px]">Marzo 2025</p>
+                    </div>
+                </div>
+                <div class="relative h-[180px] rounded-lg overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="Estructura">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-4">
+                        <p class="text-white text-[12px] font-medium">Estructura completa</p>
+                        <p class="text-gray-400 text-[10px]">Octubre 2025</p>
+                    </div>
+                </div>
+                <div class="relative h-[180px] rounded-lg overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover" alt="Terminaciones">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-4">
+                        <p class="text-white text-[12px] font-medium">Terminaciones en curso</p>
+                        <p class="text-gray-400 text-[10px]">Agosto 2026</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINANCIACIÓN -->
+    <section id="financiacion" class="max-w-7xl mx-auto px-4 py-14">
+        <span class="text-[10px] font-bold tracking-[0.2em] text-brand uppercase">Planes de pago</span>
+        <h2 class="text-2xl md:text-3xl font-serif mt-1 mb-8 text-gray-900 font-normal">Financiación flexible</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="border border-gray-100 rounded-lg p-6 hover:border-brand transition">
+                <i class="fa-solid fa-hand-holding-dollar text-2xl text-brand mb-3"></i>
+                <h3 class="font-bold text-gray-900 text-[15px] mb-2">Plan estándar</h3>
+                <p class="text-[13px] text-gray-500 font-light leading-relaxed mb-3">30% de anticipo, saldo en 24 cuotas ajustadas por CAC hasta la entrega.</p>
+                <p class="text-brand font-semibold text-sm">Anticipo 30%</p>
+            </div>
+            <div class="border-2 border-brand rounded-lg p-6 relative">
+                <span class="absolute -top-3 left-6 bg-brand text-white text-[9px] px-2 py-1 rounded-sm uppercase font-bold">Más elegido</span>
+                <i class="fa-solid fa-calendar-check text-2xl text-brand mb-3"></i>
+                <h3 class="font-bold text-gray-900 text-[15px] mb-2">Plan extendido</h3>
+                <p class="text-[13px] text-gray-500 font-light leading-relaxed mb-3">20% de anticipo, saldo en 36 cuotas ajustadas, ideal para maximizar liquidez.</p>
+                <p class="text-brand font-semibold text-sm">Anticipo 20%</p>
+            </div>
+            <div class="border border-gray-100 rounded-lg p-6 hover:border-brand transition">
+                <i class="fa-solid fa-money-bill-wave text-2xl text-brand mb-3"></i>
+                <h3 class="font-bold text-gray-900 text-[15px] mb-2">Pago contado</h3>
+                <p class="text-[13px] text-gray-500 font-light leading-relaxed mb-3">Descuento especial del 8% abonando el 100% al momento de la reserva.</p>
+                <p class="text-brand font-semibold text-sm">-8% de descuento</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- UBICACIÓN -->
+    <section id="ubicacion" class="bg-gray-50/60 py-14 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4">
+            <span class="text-[10px] font-bold tracking-[0.2em] text-brand uppercase">Ubicación</span>
+            <h2 class="text-2xl md:text-3xl font-serif mt-1 mb-6 text-gray-900 font-normal">San Isidro, a minutos de todo</h2>
+            <div class="relative w-full h-[300px] rounded-lg bg-gray-200 overflow-hidden border border-gray-100">
+                <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80" class="w-full h-full object-cover opacity-40 grayscale" alt="Mapa">
+                <i class="fa-solid fa-location-dot absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-3xl text-brand"></i>
+                <a href="#" class="absolute bottom-3 left-3 bg-white text-gray-800 text-[11px] px-3 py-1.5 rounded shadow hover:text-brand transition font-medium">Ver en Google Maps</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULARIO DE RESERVA -->
+    <section id="reserva" class="max-w-4xl mx-auto px-4 py-16">
+        <div class="text-center mb-8">
+            <span class="text-[10px] font-bold tracking-[0.2em] text-brand uppercase">Reservá tu unidad</span>
+            <h2 class="text-2xl md:text-3xl font-serif mt-1 text-gray-900 font-normal">Dejanos tus datos y te contactamos</h2>
+        </div>
+        <form class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-white border border-gray-100 rounded-lg p-8 shadow-[0_2px_20px_rgba(0,0,0,0.04)]">
+            <input type="text" placeholder="Nombre completo" class="border border-gray-200 rounded px-4 py-3 text-[13px] focus:outline-none focus:border-brand">
+            <input type="tel" placeholder="Teléfono" class="border border-gray-200 rounded px-4 py-3 text-[13px] focus:outline-none focus:border-brand">
+            <input type="email" placeholder="Email" class="border border-gray-200 rounded px-4 py-3 text-[13px] focus:outline-none focus:border-brand md:col-span-2">
+            <select class="border border-gray-200 rounded px-4 py-3 text-[13px] focus:outline-none focus:border-brand md:col-span-2">
+                <option>Tipología de interés</option>
+                <option>1 Ambiente</option>
+                <option>2 Ambientes</option>
+                <option>3 Ambientes</option>
+            </select>
+            <button type="submit" class="md:col-span-2 bg-brand hover:bg-[#c97422] text-white rounded py-3.5 text-[13px] font-medium transition">Quiero reservar mi unidad</button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#141518] text-white pt-14 pb-6 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-10 border-b border-gray-800 pb-10 mb-6">
+            <div>
+                <div class="mb-5">
+                    <a href="index.html" class="block w-46 h-20 bg-brand"
+                       style="-webkit-mask: url('logo-dark.png') no-repeat left center; mask: url('logo-dark.png') no-repeat left center; -webkit-mask-size: contain; mask-size: contain;"
+                       aria-label="Florencio González Inmuebles"></a>
+                </div>
+                <p class="text-gray-400 text-[12px] leading-relaxed font-light mb-5">Más de 20 años conectando personas con su lugar ideal. Confianza, experiencia y resultados comprobados.</p>
+                <div class="flex space-x-3 text-gray-400">
+                    <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase tracking-wider text-[11px] text-gray-400 mb-5">Navegación</h4>
+                <ul class="space-y-2.5 text-[12px] text-gray-400 font-light">
+                    <li><a href="search-results.html" class="hover:text-brand transition">Comprar</a></li>
+                    <li><a href="search-results.html" class="hover:text-brand transition">Alquilar</a></li>
+                    <li><a href="development-detail.html" class="hover:text-brand transition">Emprendimientos</a></li>
+                    <li><a href="#" class="hover:text-brand transition">Tasaciones</a></li>
+                    <li><a href="about-us.html" class="hover:text-brand transition">Nosotros</a></li>
+                    <li><a href="#" class="hover:text-brand transition">Blog</a></li>
+                    <li><a href="#" class="hover:text-brand transition">Contacto</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase tracking-wider text-[11px] text-gray-400 mb-5">Contacto</h4>
+                <ul class="space-y-3 text-[12px] text-gray-400 font-light">
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-location-dot mt-0.5 text-brand"></i><span>Av. Emilio Castro 7075<br>CABA, Buenos Aires</span></li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-phone text-brand"></i><span>11 6143-6419</span></li>
+                    <li class="flex items-center gap-3"><i class="fa-regular fa-envelope text-brand"></i><span>recepcion@florenciogonzalez.com.ar</span></li>
+                    <li class="flex items-center gap-3"><i class="fa-regular fa-clock text-brand"></i><span>Lunes a Viernes de 9 a 18hs</span></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase tracking-wider text-[11px] text-gray-400 mb-5">Encontranos</h4>
+                <div class="relative w-full h-[110px] rounded bg-gray-900 overflow-hidden border border-gray-800">
+                    <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=400&q=80" class="w-full h-full object-cover opacity-30 grayscale" alt="Map">
+                    <i class="fa-solid fa-location-dot absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-xl text-brand"></i>
+                    <a href="#" class="absolute bottom-2 left-2 bg-white text-gray-800 text-[9px] px-2 py-1 rounded-sm shadow hover:text-brand transition font-medium">Ver en Google Maps</a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-[11px] text-gray-500 font-light">
+            <p>© 2024 Florencio Gonzalez Inmuebles. Todos los derechos reservados.</p>
+            <div class="flex space-x-4 mt-3 md:mt-0">
+                <a href="#" class="hover:text-brand transition">Términos y condiciones</a>
+                <a href="#" class="hover:text-brand transition">Política de privacidad</a>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#" class="fixed bottom-6 right-6 w-12 h-12 bg-brand text-white rounded-full flex items-center justify-center text-2xl shadow-lg hover:scale-105 transition-transform z-50">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const menuBtn = document.getElementById("open-menu");
+            const closeBtn = document.getElementById("close-menu");
+            const menuOverlay = document.getElementById("menu-overlay");
+            if (menuBtn && menuOverlay) menuBtn.addEventListener('click', () => menuOverlay.classList.add('open'));
+            if (closeBtn && menuOverlay) closeBtn.addEventListener('click', () => menuOverlay.classList.remove('open'));
+
+            // Tabs activos al hacer scroll / click
+            const tabs = document.querySelectorAll('.tab-btn');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

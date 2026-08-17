@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros | Florencio González Inmuebles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { charcoal: '#141518', brand: '#E28527', offwhite: '#F7F7F5', warmgray: '#9ca3af' },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Playfair Display', 'serif'] },
+                    transitionTimingFunction: { 'apple': 'cubic-bezier(0.25, 1, 0.5, 1)' }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #fff; color: #323232; overscroll-behavior: none; -webkit-font-smoothing: antialiased; }
+        #menu-overlay { clip-path: circle(0% at 95% 5%); transition: clip-path 0.8s cubic-bezier(0.7, 0, 0.2, 1); }
+        #menu-overlay.open { clip-path: circle(150% at 95% 5%); }
+        .menu-link { position: relative; display: inline-block; }
+        .menu-link::after { content: ''; position: absolute; width: 0; height: 1px; bottom: 10px; left: 0; background-color: #E28527; transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1); }
+        .menu-link:hover::after { width: 100%; }
+        .timeline-dot { box-shadow: 0 0 0 4px rgba(226, 133, 39, 0.15); }
+    </style>
+</head>
+<body class="text-gray-800 antialiased relative">
+
+    <!-- FULLSCREEN MENU OVERLAY -->
+    <div id="menu-overlay" class="fixed inset-0 z-[100] bg-charcoal/90 backdrop-blur-3xl flex flex-col justify-center px-12 md:px-24">
+        <button id="close-menu" class="absolute top-8 right-8 text-offwhite hover:text-brand transition-colors apple duration-300">
+            <i class="fa-solid fa-xmark text-3xl"></i>
+        </button>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 w-full max-w-7xl mx-auto h-full items-center">
+            <nav class="flex flex-col space-y-6">
+                <a href="search-results.html" class="menu-link font-serif text-5xl md:text-7xl text-offwhite font-light tracking-wide w-max">Comprar</a>
+                <a href="search-results.html" class="menu-link font-serif text-5xl md:text-7xl text-offwhite font-light tracking-wide w-max">Alquilar</a>
+                <a href="development-detail.html" class="menu-link font-serif text-5xl md:text-7xl text-offwhite font-light tracking-wide w-max">Emprendimientos</a>
+                <a href="about-us.html" class="menu-link font-serif text-5xl md:text-7xl text-brand font-light tracking-wide w-max">Nosotros</a>
+                <a href="#" class="menu-link font-serif text-5xl md:text-7xl text-offwhite font-light tracking-wide w-max mt-8">Contacto</a>
+            </nav>
+            <div class="hidden md:block h-[60vh] rounded-2xl overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" class="w-full h-full object-cover opacity-80" alt="Menu Architecture">
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER ESTÁTICO -->
+    <header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+            <a href="index.html" class="block w-40 h-11 bg-charcoal"
+               style="-webkit-mask: url('logo-dark.png') no-repeat left center; mask: url('logo-dark.png') no-repeat left center; -webkit-mask-size: contain; mask-size: contain;"
+               aria-label="Florencio González Inmuebles"></a>
+            <nav class="hidden md:flex items-center space-x-10 text-[11px] uppercase tracking-[0.2em] font-medium text-gray-700">
+                <a href="search-results.html" class="hover:text-brand transition-colors">Comprar</a>
+                <a href="search-results.html" class="hover:text-brand transition-colors">Alquilar</a>
+                <a href="development-detail.html" class="hover:text-brand transition-colors">Emprendimientos</a>
+                <a href="about-us.html" class="text-brand transition-colors">Nosotros</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <a href="#" class="hidden md:inline-block bg-brand hover:bg-[#c97422] text-white px-5 py-2.5 rounded text-[12px] font-medium transition">Tasá tu propiedad</a>
+                <button id="open-menu" class="w-11 h-11 rounded-full border border-gray-200 flex items-center justify-center hover:border-brand hover:text-brand transition">
+                    <i class="fa-solid fa-bars text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="relative h-[50vh] min-h-[380px] w-full overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=2000&q=80" alt="Equipo Florencio González" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-charcoal/60"></div>
+        <div class="relative z-10 max-w-4xl mx-auto px-4 h-full flex flex-col justify-center items-center text-center">
+            <span class="text-[10px] font-bold tracking-[0.2em] text-brand uppercase mb-3">Nosotros</span>
+            <h1 class="text-4xl md:text-6xl font-serif font-light text-white mb-4 leading-tight">
+                Más de 20 años construyendo <span class="italic text-brand font-normal">confianza</span>
+            </h1>
+            <p class="text-gray-200 text-[14px] font-light max-w-xl">Conectamos personas con su lugar ideal, acompañándolas con transparencia, cercanía y conocimiento profundo del mercado.</p>
+        </div>
+    </section>
+
+    <!-- HISTORIA -->
+    <section class="max-w-7xl mx-auto px-4 py-16 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+            <span class="text-[10px] font-bold tracking-[0.2em] text-brand uppercase">Nuestra historia</span>
+            <h2 class="text-2xl md:text-3xl font-serif mt-1 mb-4 text-gray-900 font-normal leading-snug">De una pequeña oficina de barrio a referentes del mercado porteño</h2>
+            <p class="text-[14px] text-gray-500 font-light leading-relaxed mb-4">
+                Florencio González fundó la inmobiliaria en 2004 con una convicción simple: cada operación inmobiliaria es, ante todo, una decisión de vida. Esa mirada humana guió el crecimiento de la empresa durante dos décadas.
+            </p>
+            <p class="text-[14px] text-gray-500 font-light leading-relaxed">
+                Hoy contamos con un equipo de más de 25 asesores certificados, presencia en los principales barrios de CABA y zona norte, y una cartera que combina propiedades usadas, desarrollos en pozo y servicios de tasación profesional.
+            </p>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+            <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=600&q=80" alt="Oficina" class="rounded-lg h-64 object-cover w-full mt-8">
+            <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=600&q=80" alt="Equipo" class="rounded-lg h-64 object-cover w-full">
+        </div>
+    </section>
+
+    <!-- LÍNEA DE TIEMPO -->
+    <section class="bg-gray-50/60 py-16 border-y border-gray-100">
+        <div class="max-w-5xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <span class="text-[10px] font-bold tracking-[0.2em] text-brand uppercase">Nuestro camino</span>
+                <h2 class="text-2xl md:text-3xl font-serif mt-1 text-gray-900 font-normal">Hitos que marcaron nuestro crecimiento</h2>
+            </div>
+            <div class="relative pl-8 border-l-2 border-gray-200 space-y-10">
+                <div class="relative">
+                    <span class="timeline-dot absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-brand"></span>
+                    <p class="text-brand font-serif text-lg font-semibold mb-1">2004</p>
+                    <p class="text-[13px] text-gray-500 font-light">Apertura de la primera oficina en Liniers, enfocada en propiedades del barrio.</p>
+                </div>
+                <div class="relative">
+                    <span class="timeline-dot absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-brand"></span>
+                    <p class="text-brand font-serif text-lg font-semibold mb-1">2011</p>
+                    <p class="text-[13px] text-gray-500 font-light">Incorporación del área de desarrollos en pozo y primeras alianzas con desarrolladores.</p>
+                </div>
+                <div class="relative">
+                    <span class="timeline-dot absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-brand"></span>
+                    <p class="text-brand font-serif text-lg font-semibold mb-1">2017</p>
+                    <p class="text-[13px] text-gray-500 font-light">Superamos las 500 operaciones anuales y ampliamos el equipo a más de 15 asesores.</p>
+                </div>
+                <div class="relative">
+                    <span class="timeline-dot absolute -left-[41px] top-1 w-4 h-4 rounded-full bg-brand"></span>
+                    <p class="text-brand font-serif text-lg font-semibold mb-1">2024</p>
+                    <p class="text-[13px] text-gray-500 font-light">Celebramos 20 años en el mercado con más de 1.200 operaciones realizadas y presencia en zona norte.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MÉTRICAS -->
+    <section class="bg-[#141518] py-10 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="flex items-center gap-3.5 text-white">
+                <i class="fa-solid fa-shield-halved text-2xl text-brand font-light"></i>
+                <div><h3 class="text-xl font-serif font-bold leading-tight">20+</h3><p class="text-[11px] text-gray-400 font-light">Años de experiencia</p></div>
+            </div>
+            <div class="flex items-center gap-3.5 text-white">
+                <i class="fa-regular fa-building text-2xl text-brand font-light"></i>
+                <div><h3 class="text-xl font-serif font-bold leading-tight">1.200+</h3><p class="text-[11px] text-gray-400 font-light">Operaciones realizadas</p></div>
+            </div>
+            <div class="flex items-center gap-3.5 text-white">
+                <i class="fa-solid fa-user-tie text-2xl text-brand font-light"></i>
+                <div><h3 class="text-xl font-serif font-bold leading-tight">25+</h3><p class="text-[11px] text-gray-400 font-light">Asesores certificados</p></div>
+            </div>
+            <div class="flex items-center gap-3.5 text-white">
+                <i class="fa-solid fa-star text-2xl text-brand font-light"></i>
+                <div><h3 class="text-xl font-serif font-bold leading-tight">4.9/5</h3><p class="text-[11px] text-gray-400 font-light">Satisfacción de clientes</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MISIÓN Y VALORES -->
+    <section class="max-w-7xl mx-auto px-4 py-16">
+        <div class="flex flex-col lg:flex-row gap-12 items-start">
+            <div class="lg:w-1/3">
+                <span class="text-[10px] font-bold tracking-[0.2em] text-brand uppercase">Nuestros valores</span>
+                <h2 class="text-2xl md:text-3xl font-serif mt-1 mb-4 text-gray-900 leading-tight font-normal">Principios que guían cada operación</h2>
+                <p class="text-gray-500 text-[13px] leading-relaxed font-light">
+                    No vendemos propiedades: acompañamos decisiones de vida. Por eso cada valor que sostenemos está pensado desde la perspectiva de quien confía en nosotros.
+                </p>
+            </div>
+            <div class="lg:w-2/3 grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                <div class="flex flex-col p-5 border border-gray-100 rounded-lg hover:border-brand transition">
+                    <i class="fa-solid fa-handshake-simple text-2xl text-brand mb-3"></i>
+                    <h4 class="font-bold text-gray-800 text-[15px] mb-1.5">Transparencia</h4>
+                    <p class="text-[13px] text-gray-400 font-light leading-relaxed">Información clara y honesta en cada etapa del proceso, sin sorpresas.</p>
+                </div>
+                <div class="flex flex-col p-5 border border-gray-100 rounded-lg hover:border-brand transition">
+                    <i class="fa-solid fa-magnifying-glass-chart text-2xl text-brand mb-3"></i>
+                    <h4 class="font-bold text-gray-800 text-[15px] mb-1.5">Conocimiento del mercado</h4>
+                    <p class="text-[13px] text-gray-400 font-light leading-relaxed">Datos reales y actualizados para tomar decisiones fundamentadas.</p>
+                </div>
+                <div class="flex flex-col p-5 border border-gray-100 rounded-lg hover:border-brand transition">
+                    <i class="fa-solid fa-hand-holding-heart text-2xl text-brand mb-3"></i>
+                    <h4 class="font-bold text-gray-800 text-[15px] mb-1.5">Acompañamiento cercano</h4>
+                    <p class="text-[13px] text-gray-400 font-light leading-relaxed">Desde la primera consulta hasta la firma, y más allá de la operación.</p>
+                </div>
+                <div class="flex flex-col p-5 border border-gray-100 rounded-lg hover:border-brand transition">
+                    <i class="fa-solid fa-award text-2xl text-brand mb-3"></i>
+                    <h4 class="font-bold text-gray-800 text-[15px] mb-1.5">Excelencia profesional</h4>
+                    <p class="text-[13px] text-gray-400 font-light leading-relaxed">Equipo certificado y en constante capacitación para brindar el mejor servicio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EQUIPO -->
+    <section class="bg-gray-50/60 py-16 border-y border-gray-100">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-10">
+                <span class="text-[10px] font-bold tracking-[0.2em] text-brand uppercase">Nuestro equipo</span>
+                <h2 class="text-2xl md:text-3xl font-serif mt-1 text-gray-900 font-normal">Las personas detrás de cada operación</h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="text-center group">
+                    <div class="relative rounded-lg overflow-hidden mb-3 h-56">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80" alt="Julián Ferreyra" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <h4 class="font-bold text-gray-900 text-[14px]">Julián Ferreyra</h4>
+                    <p class="text-[11px] text-gray-400 font-light mb-2">Asesor comercial senior</p>
+                    <div class="flex justify-center gap-2 text-gray-400 text-xs">
+                        <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="text-center group">
+                    <div class="relative rounded-lg overflow-hidden mb-3 h-56">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80" alt="Carla Méndez" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <h4 class="font-bold text-gray-900 text-[14px]">Carla Méndez</h4>
+                    <p class="text-[11px] text-gray-400 font-light mb-2">Directora de tasaciones</p>
+                    <div class="flex justify-center gap-2 text-gray-400 text-xs">
+                        <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="text-center group">
+                    <div class="relative rounded-lg overflow-hidden mb-3 h-56">
+                        <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?auto=format&fit=crop&w=400&q=80" alt="Martín Souza" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <h4 class="font-bold text-gray-900 text-[14px]">Martín Souza</h4>
+                    <p class="text-[11px] text-gray-400 font-light mb-2">Asesor de desarrollos</p>
+                    <div class="flex justify-center gap-2 text-gray-400 text-xs">
+                        <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="text-center group">
+                    <div class="relative rounded-lg overflow-hidden mb-3 h-56">
+                        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=400&q=80" alt="Florencia González" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <h4 class="font-bold text-gray-900 text-[14px]">Florencia González</h4>
+                    <p class="text-[11px] text-gray-400 font-light mb-2">Directora general</p>
+                    <div class="flex justify-center gap-2 text-gray-400 text-xs">
+                        <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section class="relative bg-[#141518] py-16 overflow-hidden">
+        <div class="absolute inset-0 opacity-[0.04] pointer-events-none">
+            <img src="https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=1920&q=80" alt="Interior" class="w-full h-full object-cover">
+        </div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 flex flex-col md:flex-row gap-12 items-start">
+            <div class="md:w-1/3">
+                <span class="text-[10px] font-bold tracking-[0.2em] text-brand uppercase">Testimonios</span>
+                <h2 class="text-2xl md:text-3xl font-serif mt-1 text-white font-normal">Lo que dicen <br>nuestros clientes</h2>
+                <div class="flex gap-2 mt-5">
+                    <button class="w-8 h-8 rounded-full border border-gray-700 text-gray-400 flex items-center justify-center hover:border-brand hover:text-brand transition"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                    <button class="w-8 h-8 rounded-full border border-gray-700 text-gray-400 flex items-center justify-center hover:border-brand hover:text-brand transition"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                </div>
+            </div>
+            <div class="md:w-2/3 border-l border-gray-800 pl-8 md:pl-12 py-2">
+                <i class="fa-solid fa-quote-left text-3xl text-brand mb-4 block"></i>
+                <p class="text-[16px] md:text-[17px] text-gray-300 font-light leading-relaxed mb-5">
+                    Excelente experiencia. Me acompañaron en todo el proceso de venta de mi propiedad con total dedicación y transparencia. Los recomiendo 100%.
+                </p>
+                <div>
+                    <h4 class="text-white font-semibold text-sm">María Laura G.</h4>
+                    <p class="text-gray-500 text-[12px] font-light mt-0.5">Vendedora en Belgrano</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="max-w-7xl mx-auto px-4 my-16">
+        <div class="relative rounded-lg overflow-hidden py-10 px-6 md:px-12 flex flex-col md:flex-row items-center justify-between">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80" alt="Sala" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black/75"></div>
+            </div>
+            <div class="relative z-10 text-white mb-5 md:mb-0">
+                <h2 class="text-xl md:text-2xl font-serif font-normal mb-1">¿Querés sumarte a nuestro equipo?</h2>
+                <p class="text-gray-400 text-xs md:text-sm">Buscamos asesores apasionados por el mercado inmobiliario.</p>
+            </div>
+            <div class="relative z-10">
+                <a href="#" class="bg-[#c26d1d] hover:bg-brand text-white px-6 py-3 rounded text-[13px] font-medium transition block text-center">Trabajá con nosotros</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#141518] text-white pt-14 pb-6 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-10 border-b border-gray-800 pb-10 mb-6">
+            <div>
+                <div class="mb-5">
+                    <a href="index.html" class="block w-46 h-20 bg-brand"
+                       style="-webkit-mask: url('logo-dark.png') no-repeat left center; mask: url('logo-dark.png') no-repeat left center; -webkit-mask-size: contain; mask-size: contain;"
+                       aria-label="Florencio González Inmuebles"></a>
+                </div>
+                <p class="text-gray-400 text-[12px] leading-relaxed font-light mb-5">Más de 20 años conectando personas con su lugar ideal. Confianza, experiencia y resultados comprobados.</p>
+                <div class="flex space-x-3 text-gray-400">
+                    <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase tracking-wider text-[11px] text-gray-400 mb-5">Navegación</h4>
+                <ul class="space-y-2.5 text-[12px] text-gray-400 font-light">
+                    <li><a href="search-results.html" class="hover:text-brand transition">Comprar</a></li>
+                    <li><a href="search-results.html" class="hover:text-brand transition">Alquilar</a></li>
+                    <li><a href="development-detail.html" class="hover:text-brand transition">Emprendimientos</a></li>
+                    <li><a href="#" class="hover:text-brand transition">Tasaciones</a></li>
+                    <li><a href="about-us.html" class="hover:text-brand transition">Nosotros</a></li>
+                    <li><a href="#" class="hover:text-brand transition">Blog</a></li>
+                    <li><a href="#" class="hover:text-brand transition">Contacto</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase tracking-wider text-[11px] text-gray-400 mb-5">Contacto</h4>
+                <ul class="space-y-3 text-[12px] text-gray-400 font-light">
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-location-dot mt-0.5 text-brand"></i><span>Av. Emilio Castro 7075<br>CABA, Buenos Aires</span></li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-phone text-brand"></i><span>11 6143-6419</span></li>
+                    <li class="flex items-center gap-3"><i class="fa-regular fa-envelope text-brand"></i><span>recepcion@florenciogonzalez.com.ar</span></li>
+                    <li class="flex items-center gap-3"><i class="fa-regular fa-clock text-brand"></i><span>Lunes a Viernes de 9 a 18hs</span></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase tracking-wider text-[11px] text-gray-400 mb-5">Encontranos</h4>
+                <div class="relative w-full h-[110px] rounded bg-gray-900 overflow-hidden border border-gray-800">
+                    <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=400&q=80" class="w-full h-full object-cover opacity-30 grayscale" alt="Map">
+                    <i class="fa-solid fa-location-dot absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-xl text-brand"></i>
+                    <a href="#" class="absolute bottom-2 left-2 bg-white text-gray-800 text-[9px] px-2 py-1 rounded-sm shadow hover:text-brand transition font-medium">Ver en Google Maps</a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-[11px] text-gray-500 font-light">
+            <p>© 2024 Florencio Gonzalez Inmuebles. Todos los derechos reservados.</p>
+            <div class="flex space-x-4 mt-3 md:mt-0">
+                <a href="#" class="hover:text-brand transition">Términos y condiciones</a>
+                <a href="#" class="hover:text-brand transition">Política de privacidad</a>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#" class="fixed bottom-6 right-6 w-12 h-12 bg-brand text-white rounded-full flex items-center justify-center text-2xl shadow-lg hover:scale-105 transition-transform z-50">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const menuBtn = document.getElementById("open-menu");
+            const closeBtn = document.getElementById("close-menu");
+            const menuOverlay = document.getElementById("menu-overlay");
+            if (menuBtn && menuOverlay) menuBtn.addEventListener('click', () => menuOverlay.classList.add('open'));
+            if (closeBtn && menuOverlay) closeBtn.addEventListener('click', () => menuOverlay.classList.remove('open'));
+        });
+    </script>
+</body>
+</html>

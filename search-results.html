@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propiedades en venta y alquiler | Florencio González Inmuebles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { charcoal: '#141518', brand: '#E28527', offwhite: '#F7F7F5', warmgray: '#9ca3af' },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Playfair Display', 'serif'] },
+                    transitionTimingFunction: { 'apple': 'cubic-bezier(0.25, 1, 0.5, 1)' }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #fff; color: #323232; overscroll-behavior: none; -webkit-font-smoothing: antialiased; }
+        #menu-overlay { clip-path: circle(0% at 95% 5%); transition: clip-path 0.8s cubic-bezier(0.7, 0, 0.2, 1); }
+        #menu-overlay.open { clip-path: circle(150% at 95% 5%); }
+        .menu-link { position: relative; display: inline-block; }
+        .menu-link::after { content: ''; position: absolute; width: 0; height: 1px; bottom: 10px; left: 0; background-color: #E28527; transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1); }
+        .menu-link:hover::after { width: 100%; }
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%239ca3af%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat; background-position: right 0.75rem top 50%; background-size: 0.6rem auto;
+        }
+        input[type="checkbox"] { accent-color: #E28527; }
+        input[type="range"] { accent-color: #E28527; }
+    </style>
+</head>
+<body class="text-gray-800 antialiased relative">
+
+    <!-- FULLSCREEN MENU OVERLAY -->
+    <div id="menu-overlay" class="fixed inset-0 z-[100] bg-charcoal/90 backdrop-blur-3xl flex flex-col justify-center px-12 md:px-24">
+        <button id="close-menu" class="absolute top-8 right-8 text-offwhite hover:text-brand transition-colors apple duration-300">
+            <i class="fa-solid fa-xmark text-3xl"></i>
+        </button>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 w-full max-w-7xl mx-auto h-full items-center">
+            <nav class="flex flex-col space-y-6">
+                <a href="search-results.html" class="menu-link font-serif text-5xl md:text-7xl text-offwhite font-light tracking-wide w-max">Comprar</a>
+                <a href="search-results.html" class="menu-link font-serif text-5xl md:text-7xl text-offwhite font-light tracking-wide w-max">Alquilar</a>
+                <a href="development-detail.html" class="menu-link font-serif text-5xl md:text-7xl text-offwhite font-light tracking-wide w-max">Emprendimientos</a>
+                <a href="about-us.html" class="menu-link font-serif text-5xl md:text-7xl text-offwhite font-light tracking-wide w-max">Nosotros</a>
+                <a href="#" class="menu-link font-serif text-5xl md:text-7xl text-brand font-light tracking-wide w-max mt-8">Contacto</a>
+            </nav>
+            <div class="hidden md:block h-[60vh] rounded-2xl overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" class="w-full h-full object-cover opacity-80" alt="Menu Architecture">
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER ESTÁTICO -->
+    <header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
+            <a href="index.html" class="block w-40 h-11 bg-charcoal"
+               style="-webkit-mask: url('logo-dark.png') no-repeat left center; mask: url('logo-dark.png') no-repeat left center; -webkit-mask-size: contain; mask-size: contain;"
+               aria-label="Florencio González Inmuebles"></a>
+            <nav class="hidden md:flex items-center space-x-10 text-[11px] uppercase tracking-[0.2em] font-medium text-gray-700">
+                <a href="search-results.html" class="text-brand transition-colors">Comprar</a>
+                <a href="search-results.html" class="hover:text-brand transition-colors">Alquilar</a>
+                <a href="development-detail.html" class="hover:text-brand transition-colors">Emprendimientos</a>
+                <a href="about-us.html" class="hover:text-brand transition-colors">Nosotros</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <a href="#" class="hidden md:inline-block bg-brand hover:bg-[#c97422] text-white px-5 py-2.5 rounded text-[12px] font-medium transition">Tasá tu propiedad</a>
+                <button id="open-menu" class="w-11 h-11 rounded-full border border-gray-200 flex items-center justify-center hover:border-brand hover:text-brand transition">
+                    <i class="fa-solid fa-bars text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- BARRA DE BÚSQUEDA -->
+    <section class="bg-[#141518] py-6 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="bg-white rounded-md shadow-[0_5px_25px_rgba(0,0,0,0.2)] p-5 md:p-6 border border-gray-100">
+                <div class="flex space-x-6 border-b border-gray-100 mb-5 pb-2 text-[13px] font-medium">
+                    <button class="text-gray-900 border-b-2 border-brand pb-2 px-1">Comprar</button>
+                    <button class="text-gray-400 hover:text-gray-800 pb-2 px-1 transition">Alquilar</button>
+                    <button class="text-gray-400 hover:text-gray-800 pb-2 px-1 transition">Emprendimientos</button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-[1.2fr_1.2fr_0.8fr_0.8fr_auto] gap-4 items-end">
+                    <div class="flex flex-col border-r border-gray-100 pr-2">
+                        <label class="text-[10px] font-medium text-gray-400 mb-1.5 uppercase tracking-wider">Tipo de propiedad</label>
+                        <div class="relative">
+                            <select class="w-full font-semibold text-gray-800 text-[13px] focus:outline-none appearance-none bg-transparent pr-6 cursor-pointer">
+                                <option>Departamento</option>
+                                <option>Casa</option>
+                                <option>PH</option>
+                                <option>Local comercial</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 text-[10px]"></i>
+                        </div>
+                    </div>
+                    <div class="flex flex-col border-r border-gray-100 pr-2">
+                        <label class="text-[10px] font-medium text-gray-400 mb-1.5 uppercase tracking-wider">Barrio</label>
+                        <div class="relative">
+                            <select class="w-full font-semibold text-gray-800 text-[13px] focus:outline-none appearance-none bg-transparent pr-6 cursor-pointer">
+                                <option>Todos los barrios</option>
+                                <option>Palermo</option>
+                                <option>Belgrano</option>
+                                <option>Núñez</option>
+                                <option>Villa Devoto</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 text-[10px]"></i>
+                        </div>
+                    </div>
+                    <div class="flex flex-col border-r border-gray-100 pr-2">
+                        <label class="text-[10px] font-medium text-gray-400 mb-1.5 uppercase tracking-wider">Dormitorios</label>
+                        <div class="relative">
+                            <select class="w-full font-semibold text-gray-800 text-[13px] focus:outline-none appearance-none bg-transparent pr-6 cursor-pointer">
+                                <option>Cualquiera</option>
+                                <option>1 o más</option>
+                                <option>2 o más</option>
+                                <option>3 o más</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 text-[10px]"></i>
+                        </div>
+                    </div>
+                    <div class="flex flex-col pr-2">
+                        <label class="text-[10px] font-medium text-gray-400 mb-1.5 uppercase tracking-wider">Precio máximo</label>
+                        <div class="relative">
+                            <select class="w-full font-semibold text-gray-800 text-[13px] focus:outline-none appearance-none bg-transparent pr-6 cursor-pointer">
+                                <option>Sin máximo</option>
+                                <option>USD 150.000</option>
+                                <option>USD 300.000</option>
+                                <option>USD 500.000</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 text-[10px]"></i>
+                        </div>
+                    </div>
+                    <button class="bg-[#141518] hover:bg-black text-white px-5 py-3 rounded text-[13px] font-medium flex items-center justify-center gap-2 transition w-full md:w-auto">
+                        <i class="fa-solid fa-magnifying-glass text-brand text-xs"></i> Buscar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTENIDO: FILTROS + RESULTADOS -->
+    <section class="max-w-7xl mx-auto px-4 py-10">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-10">
+
+            <!-- SIDEBAR DE FILTROS -->
+            <aside class="lg:col-span-1">
+                <div class="lg:sticky lg:top-28 space-y-6">
+
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-serif text-lg text-gray-900">Filtros</h3>
+                        <button class="text-[11px] text-brand hover:underline">Limpiar todo</button>
+                    </div>
+
+                    <div class="border-t border-gray-100 pt-5">
+                        <h4 class="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-3">Rango de precio (USD)</h4>
+                        <div class="flex items-center gap-2 mb-2">
+                            <input type="number" placeholder="Mín." class="w-1/2 border border-gray-200 rounded px-3 py-2 text-[12px] focus:outline-none focus:border-brand">
+                            <span class="text-gray-300">—</span>
+                            <input type="number" placeholder="Máx." class="w-1/2 border border-gray-200 rounded px-3 py-2 text-[12px] focus:outline-none focus:border-brand">
+                        </div>
+                        <input type="range" min="0" max="1000000" class="w-full">
+                    </div>
+
+                    <div class="border-t border-gray-100 pt-5">
+                        <h4 class="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-3">Tipo de propiedad</h4>
+                        <div class="space-y-2 text-[13px] text-gray-600">
+                            <label class="flex items-center gap-2.5"><input type="checkbox" checked> Departamento</label>
+                            <label class="flex items-center gap-2.5"><input type="checkbox"> Casa</label>
+                            <label class="flex items-center gap-2.5"><input type="checkbox"> PH</label>
+                            <label class="flex items-center gap-2.5"><input type="checkbox"> Local comercial</label>
+                            <label class="flex items-center gap-2.5"><input type="checkbox"> Terreno</label>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-100 pt-5">
+                        <h4 class="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-3">Dormitorios</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <button class="w-9 h-9 rounded border border-gray-200 text-[12px] hover:border-brand hover:text-brand transition">1</button>
+                            <button class="w-9 h-9 rounded border border-brand bg-brand text-white text-[12px]">2</button>
+                            <button class="w-9 h-9 rounded border border-gray-200 text-[12px] hover:border-brand hover:text-brand transition">3</button>
+                            <button class="w-9 h-9 rounded border border-gray-200 text-[12px] hover:border-brand hover:text-brand transition">4+</button>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-100 pt-5">
+                        <h4 class="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-3">Baños</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <button class="w-9 h-9 rounded border border-gray-200 text-[12px] hover:border-brand hover:text-brand transition">1</button>
+                            <button class="w-9 h-9 rounded border border-gray-200 text-[12px] hover:border-brand hover:text-brand transition">2</button>
+                            <button class="w-9 h-9 rounded border border-gray-200 text-[12px] hover:border-brand hover:text-brand transition">3+</button>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-100 pt-5">
+                        <h4 class="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-3">Superficie (m²)</h4>
+                        <div class="flex items-center gap-2">
+                            <input type="number" placeholder="Mín." class="w-1/2 border border-gray-200 rounded px-3 py-2 text-[12px] focus:outline-none focus:border-brand">
+                            <span class="text-gray-300">—</span>
+                            <input type="number" placeholder="Máx." class="w-1/2 border border-gray-200 rounded px-3 py-2 text-[12px] focus:outline-none focus:border-brand">
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-100 pt-5">
+                        <h4 class="text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-3">Amenities</h4>
+                        <div class="space-y-2 text-[13px] text-gray-600">
+                            <label class="flex items-center gap-2.5"><input type="checkbox"> Cochera</label>
+                            <label class="flex items-center gap-2.5"><input type="checkbox"> Piscina</label>
+                            <label class="flex items-center gap-2.5"><input type="checkbox"> Balcón / terraza</label>
+                            <label class="flex items-center gap-2.5"><input type="checkbox"> Apto crédito</label>
+                            <label class="flex items-center gap-2.5"><input type="checkbox"> Pet friendly</label>
+                        </div>
+                    </div>
+
+                    <button class="w-full bg-brand hover:bg-[#c97422] text-white rounded py-3 text-[13px] font-medium transition">Aplicar filtros</button>
+                </div>
+            </aside>
+
+            <!-- RESULTADOS -->
+            <div class="lg:col-span-3">
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-gray-100">
+                    <div>
+                        <h1 class="font-serif text-xl text-gray-900">234 propiedades encontradas</h1>
+                        <p class="text-[12px] text-gray-400 font-light mt-0.5">Venta · Todos los barrios</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="relative">
+                            <select class="border border-gray-200 rounded pl-3 pr-7 py-2 text-[12px] font-medium text-gray-700 focus:outline-none appearance-none cursor-pointer">
+                                <option>Más recientes</option>
+                                <option>Precio: menor a mayor</option>
+                                <option>Precio: mayor a menor</option>
+                                <option>Superficie</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 text-[9px] pointer-events-none"></i>
+                        </div>
+                        <div class="flex border border-gray-200 rounded overflow-hidden">
+                            <button class="w-9 h-9 flex items-center justify-center bg-brand text-white"><i class="fa-solid fa-grip"></i></button>
+                            <button class="w-9 h-9 flex items-center justify-center text-gray-400 hover:text-gray-700 transition border-l border-gray-200"><i class="fa-solid fa-list"></i></button>
+                            <button class="w-9 h-9 flex items-center justify-center text-gray-400 hover:text-gray-700 transition border-l border-gray-200"><i class="fa-solid fa-map-location-dot"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filtros activos -->
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="flex items-center gap-2 bg-gray-100 text-gray-600 text-[11px] px-3 py-1.5 rounded-full">Departamento <i class="fa-solid fa-xmark cursor-pointer hover:text-brand"></i></span>
+                    <span class="flex items-center gap-2 bg-gray-100 text-gray-600 text-[11px] px-3 py-1.5 rounded-full">2 dormitorios <i class="fa-solid fa-xmark cursor-pointer hover:text-brand"></i></span>
+                    <span class="flex items-center gap-2 bg-gray-100 text-gray-600 text-[11px] px-3 py-1.5 rounded-full">Palermo <i class="fa-solid fa-xmark cursor-pointer hover:text-brand"></i></span>
+                </div>
+
+                <!-- Grid de propiedades -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+
+                    <a href="property-detail.html" class="bg-white rounded overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.02)] border border-gray-100 group block">
+                        <div class="relative h-[200px] overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="Propiedad" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-brand text-white text-[9px] font-bold px-2 py-0.5 uppercase tracking-wider rounded-sm">Destacada</span>
+                            <button class="absolute top-3 right-3 text-white/90 hover:text-brand transition"><i class="fa-regular fa-heart text-lg"></i></button>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-gray-900 text-sm truncate group-hover:text-brand transition">Depto. 4 ambientes en Palermo</h3>
+                            <p class="text-[12px] text-gray-400 mt-0.5 mb-3">Palermo, CABA</p>
+                            <div class="flex items-center gap-4 text-[12px] text-gray-500 border-t border-gray-100 pt-3 mb-3">
+                                <span><i class="fa-regular fa-square text-gray-400 mr-1"></i>120 m²</span>
+                                <span><i class="fa-solid fa-bed text-gray-400 mr-1"></i>3</span>
+                                <span><i class="fa-solid fa-bath text-gray-400 mr-1"></i>2</span>
+                            </div>
+                            <p class="text-[16px] font-bold text-brand">USD 280.000</p>
+                        </div>
+                    </a>
+
+                    <a href="property-detail.html" class="bg-white rounded overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.02)] border border-gray-100 group block">
+                        <div class="relative h-[200px] overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Propiedad" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-brand text-white text-[9px] font-bold px-2 py-0.5 uppercase tracking-wider rounded-sm">Nuevo Ingreso</span>
+                            <button class="absolute top-3 right-3 text-white/90 hover:text-brand transition"><i class="fa-regular fa-heart text-lg"></i></button>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-gray-900 text-sm truncate group-hover:text-brand transition">Casa en lote propio en Devoto</h3>
+                            <p class="text-[12px] text-gray-400 mt-0.5 mb-3">Villa Devoto, CABA</p>
+                            <div class="flex items-center gap-4 text-[12px] text-gray-500 border-t border-gray-100 pt-3 mb-3">
+                                <span><i class="fa-regular fa-square text-gray-400 mr-1"></i>200 m²</span>
+                                <span><i class="fa-solid fa-bed text-gray-400 mr-1"></i>4</span>
+                                <span><i class="fa-solid fa-bath text-gray-400 mr-1"></i>3</span>
+                            </div>
+                            <p class="text-[16px] font-bold text-brand">USD 450.000</p>
+                        </div>
+                    </a>
+
+                    <a href="property-detail.html" class="bg-white rounded overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.02)] border border-gray-100 group block">
+                        <div class="relative h-[200px] overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Propiedad" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-brand text-white text-[9px] font-bold px-2 py-0.5 uppercase tracking-wider rounded-sm">Exclusiva</span>
+                            <button class="absolute top-3 right-3 text-white/90 hover:text-brand transition"><i class="fa-regular fa-heart text-lg"></i></button>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-gray-900 text-sm truncate group-hover:text-brand transition">Penthouse con terraza propia</h3>
+                            <p class="text-[12px] text-gray-400 mt-0.5 mb-3">Belgrano, CABA</p>
+                            <div class="flex items-center gap-4 text-[12px] text-gray-500 border-t border-gray-100 pt-3 mb-3">
+                                <span><i class="fa-regular fa-square text-gray-400 mr-1"></i>180 m²</span>
+                                <span><i class="fa-solid fa-bed text-gray-400 mr-1"></i>3</span>
+                                <span><i class="fa-solid fa-bath text-gray-400 mr-1"></i>3</span>
+                            </div>
+                            <p class="text-[16px] font-bold text-brand">USD 590.000</p>
+                        </div>
+                    </a>
+
+                    <a href="property-detail.html" class="bg-white rounded overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.02)] border border-gray-100 group block">
+                        <div class="relative h-[200px] overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80" alt="Propiedad" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-brand text-white text-[9px] font-bold px-2 py-0.5 uppercase tracking-wider rounded-sm">Oportunidad</span>
+                            <button class="absolute top-3 right-3 text-white/90 hover:text-brand transition"><i class="fa-regular fa-heart text-lg"></i></button>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-gray-900 text-sm truncate group-hover:text-brand transition">Departamento a estrenar</h3>
+                            <p class="text-[12px] text-gray-400 mt-0.5 mb-3">Núñez, CABA</p>
+                            <div class="flex items-center gap-4 text-[12px] text-gray-500 border-t border-gray-100 pt-3 mb-3">
+                                <span><i class="fa-regular fa-square text-gray-400 mr-1"></i>70 m²</span>
+                                <span><i class="fa-solid fa-bed text-gray-400 mr-1"></i>2</span>
+                                <span><i class="fa-solid fa-bath text-gray-400 mr-1"></i>1</span>
+                            </div>
+                            <p class="text-[16px] font-bold text-brand">USD 165.000</p>
+                        </div>
+                    </a>
+
+                    <a href="property-detail.html" class="bg-white rounded overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.02)] border border-gray-100 group block">
+                        <div class="relative h-[200px] overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80" alt="Propiedad" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-brand text-white text-[9px] font-bold px-2 py-0.5 uppercase tracking-wider rounded-sm">Nuevo Ingreso</span>
+                            <button class="absolute top-3 right-3 text-white/90 hover:text-brand transition"><i class="fa-regular fa-heart text-lg"></i></button>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-gray-900 text-sm truncate group-hover:text-brand transition">PH con patio en Caballito</h3>
+                            <p class="text-[12px] text-gray-400 mt-0.5 mb-3">Caballito, CABA</p>
+                            <div class="flex items-center gap-4 text-[12px] text-gray-500 border-t border-gray-100 pt-3 mb-3">
+                                <span><i class="fa-regular fa-square text-gray-400 mr-1"></i>110 m²</span>
+                                <span><i class="fa-solid fa-bed text-gray-400 mr-1"></i>3</span>
+                                <span><i class="fa-solid fa-bath text-gray-400 mr-1"></i>2</span>
+                            </div>
+                            <p class="text-[16px] font-bold text-brand">USD 210.000</p>
+                        </div>
+                    </a>
+
+                    <a href="property-detail.html" class="bg-white rounded overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.02)] border border-gray-100 group block">
+                        <div class="relative h-[200px] overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=80" alt="Propiedad" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 left-3 bg-brand text-white text-[9px] font-bold px-2 py-0.5 uppercase tracking-wider rounded-sm">Destacada</span>
+                            <button class="absolute top-3 right-3 text-white/90 hover:text-brand transition"><i class="fa-regular fa-heart text-lg"></i></button>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-bold text-gray-900 text-sm truncate group-hover:text-brand transition">Depto. 3 ambientes con balcón</h3>
+                            <p class="text-[12px] text-gray-400 mt-0.5 mb-3">Recoleta, CABA</p>
+                            <div class="flex items-center gap-4 text-[12px] text-gray-500 border-t border-gray-100 pt-3 mb-3">
+                                <span><i class="fa-regular fa-square text-gray-400 mr-1"></i>95 m²</span>
+                                <span><i class="fa-solid fa-bed text-gray-400 mr-1"></i>2</span>
+                                <span><i class="fa-solid fa-bath text-gray-400 mr-1"></i>2</span>
+                            </div>
+                            <p class="text-[16px] font-bold text-brand">USD 235.000</p>
+                        </div>
+                    </a>
+
+                </div>
+
+                <!-- PAGINACIÓN -->
+                <div class="flex items-center justify-center gap-2 mt-12">
+                    <button class="w-9 h-9 rounded border border-gray-200 text-gray-400 flex items-center justify-center hover:border-brand hover:text-brand transition"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                    <button class="w-9 h-9 rounded bg-brand text-white text-[13px] font-medium">1</button>
+                    <button class="w-9 h-9 rounded border border-gray-200 text-gray-600 text-[13px] font-medium hover:border-brand hover:text-brand transition">2</button>
+                    <button class="w-9 h-9 rounded border border-gray-200 text-gray-600 text-[13px] font-medium hover:border-brand hover:text-brand transition">3</button>
+                    <span class="text-gray-300 px-1">...</span>
+                    <button class="w-9 h-9 rounded border border-gray-200 text-gray-600 text-[13px] font-medium hover:border-brand hover:text-brand transition">18</button>
+                    <button class="w-9 h-9 rounded border border-gray-200 text-gray-400 flex items-center justify-center hover:border-brand hover:text-brand transition"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="max-w-7xl mx-auto px-4 mb-16">
+        <div class="relative rounded-lg overflow-hidden py-10 px-6 md:px-12 flex flex-col md:flex-row items-center justify-between">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&q=80" alt="Sala" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-black/75"></div>
+            </div>
+            <div class="relative z-10 text-white mb-5 md:mb-0">
+                <h2 class="text-xl md:text-2xl font-serif font-normal mb-1">¿No encontrás lo que buscás?</h2>
+                <p class="text-gray-400 text-xs md:text-sm">Contanos qué necesitás y te avisamos apenas ingrese algo para vos.</p>
+            </div>
+            <div class="relative z-10">
+                <a href="#" class="bg-[#c26d1d] hover:bg-brand text-white px-6 py-3 rounded text-[13px] font-medium transition block text-center">Dejar mi búsqueda</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#141518] text-white pt-14 pb-6 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-10 border-b border-gray-800 pb-10 mb-6">
+            <div>
+                <div class="mb-5">
+                    <a href="index.html" class="block w-46 h-20 bg-brand"
+                       style="-webkit-mask: url('logo-dark.png') no-repeat left center; mask: url('logo-dark.png') no-repeat left center; -webkit-mask-size: contain; mask-size: contain;"
+                       aria-label="Florencio González Inmuebles"></a>
+                </div>
+                <p class="text-gray-400 text-[12px] leading-relaxed font-light mb-5">Más de 20 años conectando personas con su lugar ideal. Confianza, experiencia y resultados comprobados.</p>
+                <div class="flex space-x-3 text-gray-400">
+                    <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="#" class="hover:text-brand transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase tracking-wider text-[11px] text-gray-400 mb-5">Navegación</h4>
+                <ul class="space-y-2.5 text-[12px] text-gray-400 font-light">
+                    <li><a href="search-results.html" class="hover:text-brand transition">Comprar</a></li>
+                    <li><a href="search-results.html" class="hover:text-brand transition">Alquilar</a></li>
+                    <li><a href="development-detail.html" class="hover:text-brand transition">Emprendimientos</a></li>
+                    <li><a href="#" class="hover:text-brand transition">Tasaciones</a></li>
+                    <li><a href="about-us.html" class="hover:text-brand transition">Nosotros</a></li>
+                    <li><a href="#" class="hover:text-brand transition">Blog</a></li>
+                    <li><a href="#" class="hover:text-brand transition">Contacto</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase tracking-wider text-[11px] text-gray-400 mb-5">Contacto</h4>
+                <ul class="space-y-3 text-[12px] text-gray-400 font-light">
+                    <li class="flex items-start gap-3"><i class="fa-solid fa-location-dot mt-0.5 text-brand"></i><span>Av. Emilio Castro 7075<br>CABA, Buenos Aires</span></li>
+                    <li class="flex items-center gap-3"><i class="fa-solid fa-phone text-brand"></i><span>11 6143-6419</span></li>
+                    <li class="flex items-center gap-3"><i class="fa-regular fa-envelope text-brand"></i><span>recepcion@florenciogonzalez.com.ar</span></li>
+                    <li class="flex items-center gap-3"><i class="fa-regular fa-clock text-brand"></i><span>Lunes a Viernes de 9 a 18hs</span></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold uppercase tracking-wider text-[11px] text-gray-400 mb-5">Encontranos</h4>
+                <div class="relative w-full h-[110px] rounded bg-gray-900 overflow-hidden border border-gray-800">
+                    <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=400&q=80" class="w-full h-full object-cover opacity-30 grayscale" alt="Map">
+                    <i class="fa-solid fa-location-dot absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-xl text-brand"></i>
+                    <a href="#" class="absolute bottom-2 left-2 bg-white text-gray-800 text-[9px] px-2 py-1 rounded-sm shadow hover:text-brand transition font-medium">Ver en Google Maps</a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-[11px] text-gray-500 font-light">
+            <p>© 2024 Florencio Gonzalez Inmuebles. Todos los derechos reservados.</p>
+            <div class="flex space-x-4 mt-3 md:mt-0">
+                <a href="#" class="hover:text-brand transition">Términos y condiciones</a>
+                <a href="#" class="hover:text-brand transition">Política de privacidad</a>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#" class="fixed bottom-6 right-6 w-12 h-12 bg-brand text-white rounded-full flex items-center justify-center text-2xl shadow-lg hover:scale-105 transition-transform z-50">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const menuBtn = document.getElementById("open-menu");
+            const closeBtn = document.getElementById("close-menu");
+            const menuOverlay = document.getElementById("menu-overlay");
+            if (menuBtn && menuOverlay) menuBtn.addEventListener('click', () => menuOverlay.classList.add('open'));
+            if (closeBtn && menuOverlay) closeBtn.addEventListener('click', () => menuOverlay.classList.remove('open'));
+        });
+    </script>
+</body>
+</html>
